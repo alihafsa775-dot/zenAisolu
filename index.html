@@ -1,0 +1,2534 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen AI  Solution - Transform Your Ideas Into AI</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+            min-height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .top-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 0.5rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e40af;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #1e40af;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 1px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 95px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #eee;
+            }
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 75px;
+        }
+
+        .page {
+            display: none;
+            min-height: calc(100% - 95px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button.primary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #1e40af;
+            border-color: transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button.primary:hover {
+            background: white;
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hero Animation */
+        .hero-animation {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 3rem auto 0;
+            position: relative;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Trusted By Section */
+        .trusted-by {
+            padding: 4rem 0;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .trusted-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .trusted-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .trusted-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e40af;
+            transition: transform 0.3s ease;
+        }
+
+        .trusted-logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.15);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            background: #ecfdf5;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Solutions with Images */
+        .solution-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.15);
+        }
+
+        .solution-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .solution-content {
+            padding: 2.5rem;
+        }
+
+        .solution-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .solution-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            background: #ecfdf5;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            border: 1px solid #f1f5f9;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            background: #ecfdf5;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .pricing-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: #f8fafc;
+            padding: 5rem 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+
+        .faq-answer {
+            padding: 0 2rem 2rem;
+            color: #666;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* About Page Styles */
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .about-content {
+            background: white;
+            padding: 4rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: #f8fafc;
+            padding: 5rem 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .team-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.15);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .team-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .team-role {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin: 4rem 0;
+        }
+
+        .contact-info {
+            background: #f8fafc;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-details h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: #666;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f1f5f9;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chatbot-logo {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .chatbot-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chatbot-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f8fafc;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 6px;
+        }
+
+        .message.bot {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            gap: 1rem;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .chatbot-input input:focus {
+            border-color: #667eea;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .chatbot-input button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Help Notification */
+        .help-notification {
+            position: absolute;
+            bottom: 80px;
+            right: 80px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            font-size: 0.9rem;
+            color: #333;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            max-width: 200px;
+        }
+
+        .help-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .help-notification::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: #a0aec0;
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .services-grid,
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .chatbot-window {
+                width: 320px;
+                height: 450px;
+                right: -10px;
+            }
+
+            .help-notification {
+                right: 60px;
+                max-width: 180px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .chatbot-window {
+                width: 300px;
+                right: -20px;
+            }
+
+            .help-notification {
+                right: 50px;
+                max-width: 160px;
+            }
+        }
+        .hero-section-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Logo styling */
+.hero-image img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Floating logo effect */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Mobile responsive */
+@media(max-width: 768px) {
+  .hero-section-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-image {
+    margin-top: 20px;
+  }
+}
+
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Header -->
+  <div class="top-header">
+   <div class="container"><span id="headerTagline">🚀 Transform Your Ideas Into Reality - Leading Innovation in Digital Solutions</span>
+   </div>
+  </div>
+  <header>
+   <nav class="container">
+    <div class="logo-container">
+     <div class="logo-icon">
+    ZAS
+     </div><a href="#" class="logo" id="logo">Zen AI Solutions</a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+     <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+     <li><a href="#" data-page="services" class="nav-link">Services</a></li>
+     <li><a href="#" data-page="solutions" class="nav-link">Solutions</a></li>
+     <li><a href="#" data-page="pricing" class="nav-link">Pricing</a></li>
+     <li><a href="#" data-page="about" class="nav-link">About</a></li>
+     <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+    </ul><button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+   </nav>
+  </header>
+  <main><!-- Home Page -->
+   <div id="home" class="page active"><!-- Hero Section -->
+    <main>
+<div id="home" class="page active">
+<section class="hero">
+ <div class="container hero-section-wrapper">
+
+  <!-- LEFT SIDE TEXT -->
+  <div class="hero-content">
+   <h1 id="heroTitle">Welcome to Zen AI Solutions</h1>
+   <p id="heroDescription">
+     Transforming businesses with cutting-edge AI, web development, digital marketing, and creative solutions. Experience the future of technology today.
+   </p>
+
+   <div class="cta-buttons">
+     <button class="cta-button primary" onclick="showPage('services')">Explore Our Services</button>
+     <button class="cta-button" onclick="showPage('contact')">Get Started Today</button>
+   </div>
+  </div>
+
+  <!-- RIGHT SIDE LOGO -->
+  <div class="hero-image">
+    <img src="logo.jpg.jpeg" alt="ZenAI Solutions Logo" />
+  </div>
+ </div>
+</section>
+
+      </div>
+     </div>
+     </div>
+    </section><!-- Why Choose Zen AI Solution-->
+    <section class="why-choose">
+     <div class="container">
+      <div class="section-title">
+       <h2>Why Choose Zen AI Solutions?</h2>
+       <p>Discover what makes us the preferred choice for businesses seeking digital transformation</p>
+      </div>
+      <div class="features-grid">
+       <div class="feature-card">
+        <div class="feature-icon">
+         🎯
+        </div>
+        <h3>Precision &amp; Accuracy</h3>
+        <p>Our AI models deliver exceptional accuracy with precision-engineered algorithms that adapt to your specific business needs and requirements.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         ⚡
+        </div>
+        <h3>Lightning Fast</h3>
+        <p>Experience rapid deployment and real-time processing with our optimized AI solutions that deliver results in milliseconds, not minutes.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🔒
+        </div>
+        <h3>Enterprise Security</h3>
+        <p>Bank-level security protocols protect your data with end-to-end encryption, secure APIs, and compliance with international standards.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🚀
+        </div>
+        <h3>Scalable Solutions</h3>
+        <p>Grow without limits with our cloud-native architecture that scales automatically to handle increasing workloads and user demands.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🎨
+        </div>
+        <h3>Custom AI Models</h3>
+        <p>Tailored artificial intelligence solutions designed specifically for your industry, use case, and business objectives.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🤝
+        </div>
+        <h3>24/7 Support</h3>
+        <p>Round-the-clock expert support from our dedicated team of AI specialists and technical consultants whenever you need assistance.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Trusted By Section -->
+    <section class="trusted-by">
+     <div class="container">
+      <div class="section-title">
+       <h2>Trusted by Industry Leaders</h2>
+       <p>Join thousands of companies that trust Zen AI Solutions for their digital transformation needs</p>
+      </div>
+      <div class="trusted-logos">
+       <div class="trusted-logo">
+        🏢 TechCorp Global
+       </div>
+       <div class="trusted-logo">
+        🏭 Manufacturing Plus
+       </div>
+       <div class="trusted-logo">
+        🏥 HealthTech Solutions
+       </div>
+       <div class="trusted-logo">
+        💰 FinanceFirst Bank
+       </div>
+       <div class="trusted-logo">
+        🛒 RetailMax Chain
+       </div>
+       <div class="trusted-logo">
+        🚛 LogiTrans Systems
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Services Page -->
+   <div id="services" class="page">
+    <section class="hero">
+     <div class="container">
+      <div class="hero-content">
+       <h1>Our Digital Services</h1>
+       <p>Comprehensive digital solutions including AI, web development, marketing, and creative services designed to transform your business</p>
+      </div>
+     </div>
+    </section>
+    <section style="padding: 5rem 0; background: white;">
+     <div class="container">
+      <div class="services-grid">
+       <div class="service-card">
+        <div class="service-icon">
+         🧠
+        </div>
+        <h3>Machine Learning</h3>
+        <p>Advanced machine learning models that learn from your data to provide intelligent insights and automate complex decision-making processes.</p>
+        <ul class="service-features">
+         <li>Predictive Analytics</li>
+         <li>Pattern Recognition</li>
+         <li>Automated Decision Making</li>
+         <li>Real-time Learning</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         💬
+        </div>
+        <h3>Natural Language Processing</h3>
+        <p>Sophisticated NLP solutions for text analysis, sentiment analysis, chatbots, and language understanding applications.</p>
+        <ul class="service-features">
+         <li>Sentiment Analysis</li>
+         <li>Text Classification</li>
+         <li>Language Translation</li>
+         <li>Intelligent Chatbots</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         👁️
+        </div>
+        <h3>Computer Vision</h3>
+        <p>Advanced image and video analysis solutions including object detection, facial recognition, and automated quality inspection.</p>
+        <ul class="service-features">
+         <li>Object Detection</li>
+         <li>Facial Recognition</li>
+         <li>Quality Inspection</li>
+         <li>Image Classification</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         🔍
+        </div>
+        <h3>SEO Services</h3>
+        <p>Boost your online visibility with comprehensive SEO strategies that drive organic traffic and improve search rankings.</p>
+        <ul class="service-features">
+         <li>Keyword Research</li>
+         <li>On-Page Optimization</li>
+         <li>Technical SEO</li>
+         <li>Content Strategy</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         📱
+        </div>
+        <h3>Social Media Marketing</h3>
+        <p>Engage your audience and build brand awareness through strategic social media campaigns across all platforms.</p>
+        <ul class="service-features">
+         <li>Content Creation</li>
+         <li>Campaign Management</li>
+         <li>Community Building</li>
+         <li>Analytics &amp; Reporting</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         💻
+        </div>
+        <h3>Web Development</h3>
+        <p>Create stunning, responsive websites and web applications that deliver exceptional user experiences and drive results.</p>
+        <ul class="service-features">
+         <li>Responsive Design</li>
+         <li>E-commerce Solutions</li>
+         <li>Custom Development</li>
+         <li>Performance Optimization</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         🎨
+        </div>
+        <h3>Graphic Design</h3>
+        <p>Professional graphic design services that bring your brand to life with compelling visuals and creative solutions.</p>
+        <ul class="service-features">
+         <li>Brand Identity</li>
+         <li>Marketing Materials</li>
+         <li>Digital Graphics</li>
+         <li>Print Design</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         🎬
+        </div>
+        <h3>Video Editing</h3>
+        <p>Transform raw footage into engaging videos that captivate audiences and effectively communicate your message.</p>
+        <ul class="service-features">
+         <li>Professional Editing</li>
+         <li>Motion Graphics</li>
+         <li>Color Correction</li>
+         <li>Audio Enhancement</li>
+        </ul>
+       </div>
+       <div class="service-card">
+        <div class="service-icon">
+         💡
+        </div>
+        <h3>AI Consulting</h3>
+        <p>Strategic AI consulting to help you identify opportunities, develop roadmaps, and implement solutions that drive business value.</p>
+        <ul class="service-features">
+         <li>AI Strategy Development</li>
+         <li>Technology Assessment</li>
+         <li>Implementation Planning</li>
+         <li>ROI Optimization</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Solutions Page -->
+   <div id="solutions" class="page">
+    <section class="hero">
+     <div class="container">
+      <div class="hero-content">
+       <h1>AI Solutions</h1>
+       <p>Comprehensive AI-powered solutions designed to solve real-world business challenges across industries</p>
+      </div>
+     </div>
+    </section>
+    <section style="padding: 5rem 0; background: white;">
+     <div class="container">
+      <div class="services-grid">
+       <div class="solution-card">
+        <div class="solution-image">
+         🤖
+        </div>
+        <div class="solution-content">
+         <h3>Intelligent Automation</h3>
+         <p>Streamline operations with AI-powered automation that reduces manual work and increases efficiency across all business processes.</p>
+         <ul class="solution-features">
+          <li>Process Automation</li>
+          <li>Workflow Optimization</li>
+          <li>Task Scheduling</li>
+          <li>Error Reduction</li>
+          <li>Cost Savings</li>
+          <li>24/7 Operations</li>
+         </ul>
+        </div>
+       </div>
+       <div class="solution-card">
+        <div class="solution-image">
+         🔮
+        </div>
+        <div class="solution-content">
+         <h3>Predictive Analytics</h3>
+         <p>Leverage historical data to predict future trends, customer behavior, and market opportunities with advanced algorithms.</p>
+         <ul class="solution-features">
+          <li>Trend Forecasting</li>
+          <li>Risk Assessment</li>
+          <li>Customer Insights</li>
+          <li>Market Analysis</li>
+          <li>Demand Planning</li>
+          <li>Performance Prediction</li>
+         </ul>
+        </div>
+       </div>
+       <div class="solution-card">
+        <div class="solution-image">
+         🎧
+        </div>
+        <div class="solution-content">
+         <h3>Smart Customer Service</h3>
+         <p>Deploy intelligent chatbots and virtual assistants that provide 24/7 customer support with human-like interactions.</p>
+         <ul class="solution-features">
+          <li>24/7 Availability</li>
+          <li>Multi-language Support</li>
+          <li>Instant Responses</li>
+          <li>Escalation Handling</li>
+          <li>Customer Satisfaction</li>
+          <li>Cost Reduction</li>
+         </ul>
+        </div>
+       </div>
+       <div class="solution-card">
+        <div class="solution-image">
+         🛡️
+        </div>
+        <div class="solution-content">
+         <h3>AI-Powered Security</h3>
+         <p>Protect your business with advanced threat detection, fraud prevention, and cybersecurity solutions powered by AI.</p>
+         <ul class="solution-features">
+          <li>Threat Detection</li>
+          <li>Fraud Prevention</li>
+          <li>Anomaly Detection</li>
+          <li>Real-time Monitoring</li>
+          <li>Risk Mitigation</li>
+          <li>Compliance Assurance</li>
+         </ul>
+        </div>
+       </div>
+       <div class="solution-card">
+        <div class="solution-image">
+         🎯
+        </div>
+        <div class="solution-content">
+         <h3>Recommendation Systems</h3>
+         <p>Increase sales and customer satisfaction with personalized recommendations based on user behavior and preferences.</p>
+         <ul class="solution-features">
+          <li>Personalization</li>
+          <li>Behavioral Analysis</li>
+          <li>Cross-selling</li>
+          <li>User Engagement</li>
+          <li>Revenue Growth</li>
+          <li>Customer Retention</li>
+         </ul>
+        </div>
+       </div>
+       <div class="solution-card">
+        <div class="solution-image">
+         ⚡
+        </div>
+        <div class="solution-content">
+         <h3>Process Optimization</h3>
+         <p>Optimize business processes using AI to identify bottlenecks, reduce costs, and improve overall operational efficiency.</p>
+         <ul class="solution-features">
+          <li>Bottleneck Identification</li>
+          <li>Resource Allocation</li>
+          <li>Performance Metrics</li>
+          <li>Efficiency Gains</li>
+          <li>Cost Optimization</li>
+          <li>Quality Improvement</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Pricing Page -->
+   <div id="pricing" class="page">
+    <section class="hero">
+     <div class="container">
+      <div class="hero-content">
+       <h1>Pricing Plans</h1>
+       <p>Choose the perfect AI solution package that fits your business needs and budget</p>
+      </div>
+     </div>
+    </section>
+    <section style="padding: 5rem 0; background: white;">
+     <div class="container">
+      <div class="pricing-grid">
+       <div class="pricing-card">
+        <div class="pricing-header">
+         <h3>Starter</h3>
+         <div class="pricing-price">
+          $999
+         </div>
+         <div class="pricing-period">
+          per month
+         </div>
+        </div>
+        <ul class="pricing-features">
+         <li>Basic AI Integration</li>
+         <li>Up to 10,000 API calls</li>
+         <li>Email Support</li>
+         <li>Basic Analytics</li>
+         <li>1 Custom Model</li>
+         <li>Standard Security</li>
+        </ul><button class="pricing-button" onclick="showPage('contact')">Get Started</button>
+       </div>
+       <div class="pricing-card featured">
+        <div class="pricing-header">
+         <h3>Professional</h3>
+         <div class="pricing-price">
+          $2,999
+         </div>
+         <div class="pricing-period">
+          per month
+         </div>
+        </div>
+        <ul class="pricing-features">
+         <li>Advanced AI Solutions</li>
+         <li>Up to 100,000 API calls</li>
+         <li>Priority Support</li>
+         <li>Advanced Analytics</li>
+         <li>5 Custom Models</li>
+         <li>Enhanced Security</li>
+         <li>Dedicated Account Manager</li>
+        </ul><button class="pricing-button" onclick="showPage('contact')">Most Popular</button>
+       </div>
+       <div class="pricing-card">
+        <div class="pricing-header">
+         <h3>Enterprise</h3>
+         <div class="pricing-price">
+          Custom
+         </div>
+         <div class="pricing-period">
+          contact us
+         </div>
+        </div>
+        <ul class="pricing-features">
+         <li>Full AI Transformation</li>
+         <li>Unlimited API calls</li>
+         <li>24/7 Premium Support</li>
+         <li>Custom Analytics</li>
+         <li>Unlimited Models</li>
+         <li>Enterprise Security</li>
+         <li>On-site Consultation</li>
+         <li>Custom Integration</li>
+        </ul><button class="pricing-button" onclick="showPage('contact')">Contact Sales</button>
+       </div>
+      </div>
+     </div>
+    </section><!-- FAQ Section -->
+    <section class="faq-section">
+     <div class="container">
+      <div class="section-title">
+       <h2>Frequently Asked Questions</h2>
+       <p>Find answers to common questions about our AI solutions and services</p>
+      </div>
+      <div class="faq-container">
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>What makes Zen AI different from other AI companies?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         Zen AI focuses on practical, business-oriented AI solutions that deliver measurable results. We combine cutting-edge technology with deep industry expertise to create custom solutions that integrate seamlessly with your existing systems.
+        </div>
+       </div>
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>How long does it take to implement an AI solution?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         Implementation time varies based on complexity, but most projects are completed within 4-12 weeks. We provide detailed timelines during the consultation phase and keep you updated throughout the process.
+        </div>
+       </div>
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>Do you provide training for our team?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         Yes! We provide comprehensive training programs for your team, including hands-on workshops, documentation, and ongoing support to ensure successful adoption of AI solutions.
+        </div>
+       </div>
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>What industries do you serve?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         We serve a wide range of industries including healthcare, finance, retail, manufacturing, transportation, and education. Our solutions are customized to meet specific industry requirements and regulations.
+        </div>
+       </div>
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>Is my data secure with Zen AI?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         Absolutely. We implement bank-level security protocols, including end-to-end encryption, secure APIs, and compliance with international standards like GDPR and HIPAA. Your data privacy and security are our top priorities.
+        </div>
+       </div>
+       <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span>Can I upgrade or downgrade my plan?</span> <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+         Yes, you can change your plan at any time. We'll work with you to ensure a smooth transition and adjust billing accordingly. Contact our support team for assistance with plan changes.
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- About Page -->
+   <div id="about" class="page">
+    <section class="about-hero">
+     <div class="container">
+      <div class="hero-content">
+       <h1>About Zen AI solution</h1>
+       <p>Leading the future of artificial intelligence with innovative solutions that transform businesses worldwide</p>
+      </div>
+     </div>
+    </section>
+    <section class="about-content">
+     <div class="container">
+      <div class="about-grid">
+       <div class="about-text">
+        <h2>Our Mission</h2>
+        <p>At Zen AI, we believe in the transformative power of artificial intelligence to solve complex business challenges and create new opportunities. Founded with a vision to make AI accessible and practical for businesses of all sizes, we combine cutting-edge technology with deep industry expertise.</p>
+        <p>Our team of experienced AI engineers, data scientists, and business strategists work collaboratively to deliver solutions that not only meet your current needs but also position your organization for future growth in the digital age.</p>
+        <p>We specialize in developing custom AI solutions that integrate seamlessly with your existing infrastructure, ensuring minimal disruption while maximizing impact.</p>
+       </div>
+       <div class="about-image">
+        <svg width="100%" height="100%" viewbox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- Background --> <rect width="400" height="400" fill="url(#gradient1)" rx="20" /> <!-- Gradient Definitions --> <defs>
+          <lineargradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:rgba(102, 126, 234, 0.1);stop-opacity:1" />
+           <stop offset="100%" style="stop-color:rgba(118, 75, 162, 0.1);stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- AI Brain Network --> <circle cx="200" cy="150" r="80" fill="none" stroke="url(#gradient2)" stroke-width="3" opacity="0.6" /> <circle cx="200" cy="150" r="50" fill="none" stroke="url(#gradient2)" stroke-width="2" opacity="0.4" /> <!-- Neural Network Nodes --> <circle cx="150" cy="120" r="8" fill="url(#gradient2)" /> <circle cx="250" cy="120" r="8" fill="url(#gradient2)" /> <circle cx="170" cy="180" r="6" fill="url(#gradient2)" opacity="0.8" /> <circle cx="230" cy="180" r="6" fill="url(#gradient2)" opacity="0.8" /> <circle cx="200" cy="200" r="10" fill="url(#gradient2)" /> <!-- Connection Lines --> <line x1="150" y1="120" x2="200" y2="150" stroke="url(#gradient2)" stroke-width="2" opacity="0.6" /> <line x1="250" y1="120" x2="200" y2="150" stroke="url(#gradient2)" stroke-width="2" opacity="0.6" /> <line x1="170" y1="180" x2="200" y2="150" stroke="url(#gradient2)" stroke-width="2" opacity="0.6" /> <line x1="230" y1="180" x2="200" y2="150" stroke="url(#gradient2)" stroke-width="2" opacity="0.6" /> <line x1="200" y1="200" x2="200" y2="150" stroke="url(#gradient2)" stroke-width="2" opacity="0.6" /> <!-- Data Flow Elements --> <rect x="80" y="280" width="60" height="40" rx="8" fill="rgba(102, 126, 234, 0.2)" stroke="url(#gradient2)" stroke-width="2" /> <text x="110" y="305" text-anchor="middle" fill="url(#gradient2)" font-size="12" font-weight="bold">
+          DATA
+         </text> <rect x="180" y="280" width="60" height="40" rx="8" fill="rgba(118, 75, 162, 0.2)" stroke="url(#gradient2)" stroke-width="2" /> <text x="210" y="305" text-anchor="middle" fill="url(#gradient2)" font-size="12" font-weight="bold">
+          AI
+         </text> <rect x="280" y="280" width="60" height="40" rx="8" fill="rgba(102, 126, 234, 0.2)" stroke="url(#gradient2)" stroke-width="2" /> <text x="310" y="305" text-anchor="middle" fill="url(#gradient2)" font-size="12" font-weight="bold">
+          INSIGHT
+         </text> <!-- Flow Arrows --> <path d="M140 300 L170 300" stroke="url(#gradient2)" stroke-width="3" fill="none" marker-end="url(#arrowhead)" /> <path d="M240 300 L270 300" stroke="url(#gradient2)" stroke-width="3" fill="none" marker-end="url(#arrowhead)" /> <!-- Arrow Marker --> <defs>
+          <marker id="arrowhead" markerwidth="10" markerheight="7" refx="9" refy="3.5" orient="auto">
+           <polygon points="0 0, 10 3.5, 0 7" fill="url(#gradient2)" />
+          </marker>
+         </defs> <!-- Company Values --> <text x="200" y="50" text-anchor="middle" fill="url(#gradient2)" font-size="16" font-weight="bold">
+          Our Story
+         </text> <text x="200" y="370" text-anchor="middle" fill="rgba(102, 126, 234, 0.8)" font-size="14" font-weight="600">
+          Innovation • Excellence • Partnership
+         </text>
+        </svg>
+       </div>
+      </div>
+     </div>
+    </section><!-- Team Section -->
+    <section class="team-section">
+     <div class="container">
+      <div class="section-title">
+       <h2>Our Leadership Team</h2>
+       <p>Meet the visionaries and experts driving AI innovation at Zen AI</p>
+      </div>
+      <div class="team-grid">
+       <div class="team-card">
+        <div class="team-avatar">
+         👨‍💼
+        </div>
+        <h3>Muhammad Abdullah Jamal</h3>
+        <div class="team-role">
+         Founder &amp; CEO
+        </div>
+        <p>Visionary leader with extensive experience in AI technology and business strategy. Passionate about making AI accessible to businesses of all sizes and driving digital transformation across industries.</p>
+       </div>
+       <div class="team-card">
+        <div class="team-avatar">
+         👩‍💻
+        </div>
+        <h3>Hafsa Ali</h3>
+        <div class="team-role">
+         co_FounderS
+        </div>
+        <p>Our team of skilled AI engineers and data scientists bring cutting-edge solutions to life with precision and innovation, ensuring every project exceeds expectations.</p>
+       </div>
+       <div class="team-card">
+        <div class="team-avatar">
+         🎯
+        </div>
+        <h3>Strategy &amp; Consulting</h3>
+        <div class="team-role">
+         Business Impact
+        </div>
+        <p>Strategic advisors who understand how to translate AI capabilities into measurable business value and competitive advantage for our clients.</p>
+       </div>
+       <div class="team-card">
+        <div class="team-avatar">
+         🔬
+        </div>
+        <h3>Research &amp; Development</h3>
+        <div class="team-role">
+         Innovation Leaders
+        </div>
+        <p>Dedicated researchers pushing the boundaries of AI technology, exploring new algorithms and methodologies to solve tomorrow's challenges today.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Contact Page -->
+   <div id="contact" class="page">
+    <section class="hero">
+     <div class="container">
+      <div class="hero-content">
+       <h1>Get In Touch</h1>
+       <p>Ready to transform your business with AI? Let's discuss your project and discover how we can help you achieve your goals</p>
+      </div>
+     </div>
+    </section>
+    <section class="contact-section">
+     <div class="container">
+      <div class="contact-grid">
+       <div class="contact-info">
+        <h2 style="color: #333; margin-bottom: 2rem;">Contact Information</h2>
+        <div class="contact-item">
+         <div class="contact-icon">
+          📞
+         </div>
+         <div class="contact-details">
+          <h4>Phone</h4>
+          <p id="contactPhone">+92 306 755 1024</p>
+         </div>
+        </div>
+        <div class="contact-item">
+         <div class="contact-icon">
+          ✉️
+         </div>
+         <div class="contact-details">
+          <h4>Email</h4>
+          <p id="contactEmail>zenaisolution@gmail.com</p>
+         </div>
+        </div>
+        <div class="contact-item">
+  <div class="contact-icon">
+    🔗
+  </div>
+  <div class="contact-details">
+    <h4>LinkedIn</h4>
+    <p id="LinkedIn">
+      <a href="linkedin.com/in/zenaisolution-solution-9b1b78394" target="_blank" style="text-decoration:none; color:inherit;">
+        linkedin.com/in/zenaisolutions
+      </a>
+    </p>
+  </div>
+</div>
+
+        <div class="contact-item">
+         <div class="contact-icon">
+          ⏰
+         </div>
+         <div class="contact-details">
+          <h4>Response Time</h4>
+          <p>Within 24 hours</p>
+         </div>
+        </div>
+        <div class="contact-item">
+         <div class="contact-icon">
+          🌍
+         </div>
+         <div class="contact-details">
+          <h4>Global Reach</h4>
+          <p>Serving clients worldwide</p>
+         </div>
+        </div>
+        <div class="social-links"><a href="#" id="whatsappLink" class="social-link" target="_blank" rel="noopener noreferrer">📱</a> <a href="#" id="linkedinLink" class="social-link" target="_blank" rel="noopener noreferrer">💼</a>
+        </div>
+       </div>
+      <div class="contact-form">
+  <h2 style="color: #333; margin-bottom: 2rem;">Send us a Message</h2>
+  <form id="contactForm" onsubmit="sendWhatsApp(event)">
+    <div class="form-group">
+      <label for="name">Full Name</label> 
+      <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label> 
+      <input type="email" id="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message</label> 
+      <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+    </div>
+
+    <button type="submit" class="submit-button" style="background:#25D366;">
+      📩 Send via WhatsApp
+    </button>
+  </form>
+</div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main><!-- Footer -->
+  <footer>
+   <div class="container">
+    <div class="footer-content"><!-- Company Info -->
+     <div class="footer-section">
+      <div class="footer-logo">
+       <div class="footer-logo-icon">
+        Z
+       </div><span id="footerCompanyName">Zen AI</span>
+      </div>
+      <p>Transforming businesses with cutting-edge artificial intelligence solutions. Your trusted partner in the AI journey towards digital transformation and innovation.</p>
+      <div class="social-links"><a href="#" id="footerWhatsappLink" class="social-link" target="_blank" rel="noopener noreferrer">📱</a> <a href="#" id="footerLinkedinLink" class="social-link" target="_blank" rel="noopener noreferrer">💼</a>
+      </div>
+     </div><!-- Quick Links -->
+     <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+       <li><a href="#" onclick="showPage('home')">Home</a></li>
+       <li><a href="#" onclick="showPage('services')">Services</a></li>
+       <li><a href="#" onclick="showPage('solutions')">Solutions</a></li>
+       <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+       <li><a href="#" onclick="showPage('about')">About</a></li>
+       <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+     </div><!-- Services -->
+     <div class="footer-section">
+      <h3>Our Services</h3>
+      <ul>
+       <li>Machine Learning</li>
+       <li>Natural Language Processing</li>
+       <li>Computer Vision</li>
+       <li>AI Consulting</li>
+       <li>Data Analytics</li>
+       <li>AI Integration</li>
+      </ul>
+     </div><!-- Contact Info -->
+     <div class="footer-section">
+      <h3>Contact Info</h3>
+      <p>📞 <span id="footerPhone">+92 306 755 1024</span></p>
+      <p>✉️ <span id="footerEmail">zenaisolution@gmail.com</span></p>
+      <p>⏰ Response within 24 hours</p>
+      <p>🌍 Serving clients worldwide</p>
+     </div>
+    </div><!-- Copyright -->
+    <div class="footer-bottom">
+     <p>© 2024 <span id="footerCopyright">Zen AI</span>. All rights reserved. | Powered by Artificial Intelligence | Privacy Policy | Terms of Service</p>
+    </div>
+   </div>
+  </footer><!-- Chatbot -->
+  <div class="chatbot-container">
+   <div class="help-notification" id="helpNotification">
+    💬 Do you need any help?
+   </div><button class="chatbot-toggle" id="chatbotToggle">💬</button>
+   <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+     <div class="chatbot-logo">
+      <img src="logo.png.jpeg">
+     </div>
+     <div class="chatbot-info">
+      <h4>Zen AI solution Assistant</h4>
+      <p>How can I help you today?</p>
+     </div>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+     <div class="message bot">
+      Hello! I'm here to help you learn more about Zen AI and our artificial intelligence solutions. Feel free to ask me anything!
+     </div>
+    </div>
+    <div class="chatbot-input"><input type="text" id="chatbotInput" placeholder="Type your message..."> <button id="chatbotSend">Send</button>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Configuration object for editable content
+        const defaultConfig = {
+            company_name: "Zen AI",
+            tagline: "Welcome to Zen AI",
+            hero_description: "Transforming businesses with cutting-edge artificial intelligence solutions. Experience the future of technology today.",
+            contact_phone: "+92 306 755 1024",
+            contact_email: "info@zenai.com",
+            whatsapp_number: "+923067551024",
+            linkedin_url: "https://linkedin.com/company/zenai"
+        };
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const targetLink = document.querySelector(`[data-page="${pageId}"]`);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+            
+            // Close mobile menu
+            navLinks.classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Add click event listeners to nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // FAQ functionality
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const icon = element.querySelector('.faq-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').style.display = 'none';
+                    item.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            faqItem.classList.toggle('active');
+            if (faqItem.classList.contains('active')) {
+                answer.style.display = 'block';
+                icon.textContent = '×';
+            } else {
+                answer.style.display = 'none';
+                icon.textContent = '+';
+            }
+        }
+
+        // Contact form functionality
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const company = formData.get('company');
+            const message = formData.get('message');
+            
+            // Create WhatsApp message
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const whatsappNumber = (config.whatsapp_number || defaultConfig.whatsapp_number).replace(/\D/g, '');
+            
+            const whatsappMessage = `Hello! I'm interested in your services.%0A%0A` +
+                `Name: ${name}%0A` +
+                `Email: ${email}%0A` +
+                `Company: ${company || 'Not specified'}%0A%0A` +
+                `Message: ${message}`;
+            
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+            
+            // Show processing message
+            const submitButton = this.querySelector('.submit-button');
+            const originalText = submitButton.textContent;
+            
+            submitButton.textContent = 'Redirecting to WhatsApp...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                
+                submitButton.textContent = 'Message Sent to WhatsApp! ✓';
+                submitButton.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                    submitButton.style.background = '';
+                    this.reset();
+                }, 3000);
+            }, 1000);
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const helpNotification = document.getElementById('helpNotification');
+
+        // Show help notification after 3 seconds
+        setTimeout(() => {
+            helpNotification.classList.add('show');
+            setTimeout(() => {
+                helpNotification.classList.remove('show');
+            }, 5000);
+        }, 3000);
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+            helpNotification.classList.remove('show');
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase().trim();
+            
+            // Founder question
+            if (message.includes('founder') || message.includes('who founded') || message.includes('who created') || message.includes('ceo')) {
+                return "Muhammad Abdullah Jamal is the Founder & CEO of Zen AI. He's a visionary leader with extensive experience in AI technology and business strategy.";
+            }
+            
+            // Contact number questions
+            if (message.includes('contact number') || message.includes('phone number') || 
+                message.includes('contact') || message.includes('phone') || 
+                message.includes('number') || message.includes('call')) {
+                return "You can reach us at +92 306 755 1024. We respond within 24 hours!";
+            }
+            
+            // Services
+            if (message.includes('service') || message.includes('what do you do')) {
+                return "We offer Machine Learning, Natural Language Processing, Computer Vision, AI Consulting, Data Analytics, and AI Integration services. Would you like to know more about any specific service?";
+            }
+            
+            // Pricing
+            if (message.includes('price') || message.includes('cost') || message.includes('pricing') || message.includes('plan')) {
+                return "We have three main plans: Starter ($999/month), Professional ($2,999/month), and Enterprise (custom pricing). Each plan includes different features and support levels. Would you like more details?";
+            }
+            
+            // About
+            if (message.includes('about') || message.includes('company')) {
+                return "Zen AI is a leading provider of artificial intelligence solutions. We help businesses transform with cutting-edge AI technology, from consultation to implementation. We're trusted by industry leaders worldwide!";
+            }
+            
+            // Solutions
+            if (message.includes('solution') || message.includes('what can you solve')) {
+                return "We provide Intelligent Automation, Predictive Analytics, Smart Customer Service, AI-Powered Security, Recommendation Systems, and Process Optimization solutions. Each comes with comprehensive features and benefits.";
+            }
+            
+            // Greetings
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey') || message.includes('good')) {
+                return "Hello! Welcome to Zen AI. I'm here to help you learn about our AI solutions and services. What would you like to know?";
+            }
+            
+            // Help
+            if (message.includes('help') || message.includes('support')) {
+                return "I'm here to help! You can ask me about our services, pricing, solutions, contact information, or anything else about Zen AI. What specific information are you looking for?";
+            }
+            
+            // Default response
+            return "I'm here to help you learn about Zen AI's services and solutions. You can ask me about our AI services, pricing plans, solutions, contact information, or our founder. How can I assist you today?";
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatbotInput.value = '';
+                
+                // Show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message bot';
+                typingDiv.textContent = 'Typing...';
+                typingDiv.id = 'typing-indicator';
+                chatbotMessages.appendChild(typingDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                
+                // Simulate typing delay
+                setTimeout(() => {
+                    document.getElementById('typing-indicator').remove();
+                    const response = getBotResponse(message);
+                    addMessage(response);
+                }, 1000);
+            }
+        }
+
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Update contact links
+        function updateContactLinks() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            const whatsappLink = document.getElementById('whatsappLink');
+            const linkedinLink = document.getElementById('linkedinLink');
+            const footerWhatsappLink = document.getElementById('footerWhatsappLink');
+            const footerLinkedinLink = document.getElementById('footerLinkedinLink');
+            
+            const whatsappNumber = (config.whatsapp_number || defaultConfig.whatsapp_number).replace(/\D/g, '');
+            const linkedinUrl = config.linkedin_url || defaultConfig.linkedin_url;
+            
+            if (whatsappLink) {
+                whatsappLink.href = `https://wa.me/${whatsappNumber}`;
+            }
+            
+            if (linkedinLink) {
+                linkedinLink.href = linkedinUrl;
+            }
+            
+            if (footerWhatsappLink) {
+                footerWhatsappLink.href = `https://wa.me/${whatsappNumber}`;
+            }
+            
+            if (footerLinkedinLink) {
+                footerLinkedinLink.href = linkedinUrl;
+            }
+        }
+
+        // Element SDK integration
+        async function onConfigChange(config) {
+            // Update company name and logo
+            const logoElement = document.getElementById('logo');
+            if (logoElement) {
+                logoElement.textContent = config.company_name || defaultConfig.company_name;
+            }
+
+            // Update header tagline
+            const headerTagline = document.getElementById('headerTagline');
+            if (headerTagline) {
+                headerTagline.textContent = `🚀 Transform Your Ideas Into AI - ${config.company_name || defaultConfig.company_name} Leading Innovation`;
+            }
+
+            // Update hero section
+            const heroTitle = document.getElementById('heroTitle');
+            if (heroTitle) {
+                heroTitle.textContent = config.tagline || defaultConfig.tagline;
+            }
+
+            const heroDescription = document.getElementById('heroDescription');
+            if (heroDescription) {
+                heroDescription.textContent = config.hero_description || defaultConfig.hero_description;
+            }
+
+            // Update contact information
+            const contactPhone = document.getElementById('contactPhone');
+            if (contactPhone) {
+                contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+            }
+
+            const contactEmail = document.getElementById('contactEmail');
+            if (contactEmail) {
+                contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+            }
+
+            // Update footer content
+            const footerCompanyName = document.getElementById('footerCompanyName');
+            if (footerCompanyName) {
+                footerCompanyName.textContent = config.company_name || defaultConfig.company_name;
+            }
+
+            const footerPhone = document.getElementById('footerPhone');
+            if (footerPhone) {
+                footerPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+            }
+
+            const footerEmail = document.getElementById('footerEmail');
+            if (footerEmail) {
+                footerEmail.textContent = config.contact_email || defaultConfig.contact_email;
+            }
+
+            const footerCopyright = document.getElementById('footerCopyright');
+            if (footerCopyright) {
+                footerCopyright.textContent = config.company_name || defaultConfig.company_name;
+            }
+
+            // Update social links
+            updateContactLinks();
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["company_name", config.company_name || defaultConfig.company_name],
+                ["tagline", config.tagline || defaultConfig.tagline],
+                ["hero_description", config.hero_description || defaultConfig.hero_description],
+                ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+                ["contact_email", config.contact_email || defaultConfig.contact_email],
+                ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number],
+                ["linkedin_url", config.linkedin_url || defaultConfig.linkedin_url]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Initialize contact links on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContactLinks();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9969641f00b7ce61',t:'MTc2MTgxMTM1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
